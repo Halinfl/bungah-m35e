@@ -31,7 +31,7 @@ Read `safety.md`, `legal.md`, and `KNOWN-ISSUES.md` before starting. Log **every
 
 ## 3. Software Flash & Calibration Steps (PROPS OFF)
 
-1. Flash `JHEMCU_GHF405PRO` target with **INAV 7.x/8.x** (`GPL-3.0`).
+1. Flash INAV target **`JHEF405PRO`** from **INAV 9.1.0** (`GPL-3.0`). `JHEF405PRO` is the INAV target for the JHEMCU GHF405 AIO family (added in [INAV PR #10070](https://github.com/iNavFlight/inav/pull/10070) as "JHEF405PRO (aka GHF405AIO-HD)"). **It is an unofficial target:** its `CMakeLists.txt` sets `SKIP_RELEASES`, so no `JHEF405PRO` `.hex` is published on any INAV release (checked 7.1.2, 8.0.1, 9.0.0, 9.0.1, 9.1.0, 10.0.0-rc1/rc2). Build it from the INAV `9.1.0` source tag (`make TARGET=JHEF405PRO`), or use a community build only after checking it was built from unmodified 9.1.0 source. Do **not** substitute `JHEMCUF405` (`inav_9.1.0_JHEMCUF405.hex` is released, but it is a different JHEMCU F405 board). There is no `JHEMCU_GHF405PRO` target. **Bench-verify before flight:** after flashing, run `status` and confirm gyro, baro, and the QMC5883 compass are detected, and confirm UART1 (GNSS), UART2 (ELRS), and UART3 (SmartAudio) work against the board silkscreen.
 2. Paste `04-software/inav-m35e-cli.txt` in INAV Configurator CLI tab; verify `save` reboots with zero errors and `throttle_scale = 0.80` is active.
 3. **6-Point Accelerometer Calibration:** Calibrate on a flat, level surface; verify roll/pitch error `<= 0.5°`.
 4. **Magnetometer Calibration:** Perform 30 s 3D figure-8 rotation outdoors away from steel/power lines; confirm heading matches magnetic compass within `±5°` at N/E/S/W.

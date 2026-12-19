@@ -2,6 +2,13 @@
 
 All six program revisions from initial feasibility through the frozen `v0.1-prototype` private tester release (superseded study artifacts archived under `archive/pre-v0.1-studies/`).
 
+## Post-Release Correction — Red-Team Fixes (2026-12-19)
+- **Airframe CAD:** Rewrote `02-airframe/cad/frame.scad` as the single M35-E 3.5in FDM airframe (`38.00 g` CAD planning, 156 mm wheelbase, `4.5 x 8.5 mm` arms, T-Motor Pacer 1604 3800KV `9x9 mm` mounts, 25.5x25.5 mm AIO mount, 14x14 mm Caddx Ant camera cheeks). Removed the stale earlier-study variant switch and default, the old motor/digital-camera references, and the optical-flow sensor cutout (optical flow is not on M35-E). Regenerated `02-airframe/cad/m35e-frame.stl` from the corrected source.
+- **Licenses:** Replaced the short summary stubs in `LICENSE-GPL-3.0.txt`, `LICENSE-CERN-OHL-S-2.0.txt`, and `LICENSE-CC-BY-SA-4.0.txt` with the complete official license texts.
+- **INAV CLI:** `04-software/inav-m35e-cli.txt`: `motor_poles` 12 -> `14` (Pacer 1604 is 12N14P); `nav_mc_hover_thr` 1350 -> `1190` (starting hint; verify in bench/hover test); kept `throttle_scale = 0.80` (valid INAV setting, range 0-1, default 1.0); replaced the stale AUW in the header with `245-260 g expected AUW, unweighed prototype`.
+- **INAV target:** Replaced the nonexistent `JHEMCU_GHF405PRO` target in `BUILD-GUIDE.md` with `JHEF405PRO` on INAV `9.1.0`. `JHEF405PRO` is an unofficial target (`SKIP_RELEASES`), so no `JHEF405PRO` `.hex` ships in INAV releases; build from the 9.1.0 source and bench-verify sensors and UARTs. `JHEMCUF405` is released but is a different board.
+- Prototype status unchanged: zero parts weighed, expect `245-260 g` and `4-5 min practical`, PIDs untuned, printed-frame vibration unresolved.
+
 ## Revision 6 — `v0.1-prototype` Closing Pass & Private Tester Release (2026-12-19)
 - **Closing-pass design freeze:** Raised planning frame mass to `38.00 g` (`CAD`), applied recovery cuts to hardware (`9.00 g` `ESTIMATE`), TPU set (`6.50 g` `CAD`), and wiring (`4.50 g` `ESTIMATE`), locked VTX to `TBS Unify Pro32 Nano 5G8 V1.1` `1.00 g` `bare-board-no-harness` (`SOURCED`), resulting in `145.36 g` planning dry / `224.36 g` planning AUW (`0` parts weighed; real builds expected `245–260 g`).
 - **Status honesty:** Added mandatory Line 1 prototype banner to root `README.md` and `program/README.md`; switched all published endurance claims to a range (**`4–5 min practical`**); tagged every BOM row `CAD`, `ESTIMATE`, or `SOURCED` (`measured=NO`); created `KNOWN-ISSUES.md`.

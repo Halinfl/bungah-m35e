@@ -1,32 +1,34 @@
-// Parametric Sub-250g Multirotor Airframe (Run 2 — V3.0 Control & V3.5 FDM Kit)
+// Bungah M35-E 3.5in FDM Airframe (v0.1-prototype) - PAHT-CF / PET-CF, printed in-house
 // All dimensions in millimeters (mm). Manifold CSG geometry.
-// Default: variant = "V3.0" (Tie-Break #1 Winner; 30.00 g SLS PA12-CF control, 142 mm WB)
-// Alternate: variant = "V3.5" (FDM Print-It-Yourself Kit; 34.50 g PAHT-CF/PET-CF, 156 mm WB)
-
-variant = "V3.0"; // "V3.0" or "V3.5"
+// Single airframe only: M35-E closing-pass geometry (156 mm diagonal wheelbase,
+// 4.5 x 8.5 mm hollow box-beam arms). Planning frame mass: 38.00 g (CAD, unweighed).
+// Motors: 4x T-Motor Pacer 1604 3800KV (9x9 mm M2 mount).
+// FC: JHEMCU GHF405 PRO 40A AIO on 25.5x25.5 mm M2 pattern (rotated 45 deg).
+// Camera: Caddx Ant 4:3 nano analog (14x14 mm) in front TPU cradle between the cheek plates.
+// Sensors: GPS-only position hold (M10Q-5883 GNSS + compass on rear top-plate mount). No optical flow.
 
 $fn = 36;
 
-// --- Variant-Selected Parameters ---
-wheelbase       = (variant == "V3.5") ? 156.0 : 142.0; // Diagonal motor-to-motor (mm)
-arm_width       = (variant == "V3.5") ?   4.5 :   3.5; // Horizontal arm width b (mm)
-arm_height      = (variant == "V3.5") ?   8.5 :   8.0; // Vertical box-beam height h (mm)
-arm_wall        = 1.2;                                  // Hollow box-beam wall thickness (mm)
-plate_thick_bot = (variant == "V3.5") ?   2.5 :   2.2; // Bottom plate thickness (mm)
-plate_thick_top = (variant == "V3.5") ?   2.0 :   1.8; // Top plate thickness (mm)
-standoff_h      = 20.0;                                 // M2x20 aluminum standoff height (mm)
+// --- M35-E Airframe Parameters ---
+wheelbase       = 156.0; // Diagonal motor-to-motor (mm)
+arm_width       =   4.5; // Horizontal arm width b (mm)
+arm_height      =   8.5; // Vertical box-beam height h (mm)
+arm_wall        =   1.2; // Hollow box-beam wall thickness (mm)
+plate_thick_bot =   2.5; // Bottom plate thickness (mm)
+plate_thick_top =   2.0; // Top plate thickness (mm)
+standoff_h      =  20.0; // M2x20 aluminum standoff height (mm)
 
 // --- Fixed Commons Geometry ---
-body_len        = 58.0; // X-axis center body length (mm)
-body_wid        = 38.0; // Y-axis center body width (mm)
-fc_mount_pitch  = 25.5; // 25.5x25.5 mm whoop/toothpick AIO mount (M2, rotated 45 deg)
-motor_pcd       =  9.0; // 9x9 mm 4-bolt M2 motor mount (T-Motor F1404 2900KV)
-motor_hub_dia   = 15.0; // Motor pad outer diameter (mm)
-motor_shaft_d   =  4.2; // Center shaft clearance hole (mm)
-m2_clear_d      =  2.2; // M2 screw clearance hole (mm)
-m2_insert_d     =  3.2; // M2x3.5 brass heat-set insert boss bore (mm)
-cam_width       = 19.2; // Walksnail Avatar HD V2 19x19 mm camera cage spacing (mm)
-arm_angle       = 45.0; // True-X arm angle (deg)
+body_len        = 58.0;  // X-axis center body length (mm)
+body_wid        = 38.0;  // Y-axis center body width (mm)
+fc_mount_pitch  = 25.5;  // 25.5x25.5 mm whoop/toothpick AIO mount (M2, rotated 45 deg)
+motor_pcd       =  9.0;  // 9x9 mm 4-bolt M2 motor mount (T-Motor Pacer 1604 3800KV)
+motor_hub_dia   = 15.0;  // Motor pad outer diameter (mm)
+motor_shaft_d   =  4.2;  // Center shaft clearance hole (mm)
+m2_clear_d      =  2.2;  // M2 screw clearance hole (mm)
+m2_insert_d     =  3.2;  // M2x3.5 brass heat-set insert boss bore (mm)
+cam_width       = 14.2;  // Caddx Ant 4:3 nano (14x14 mm) camera cheek-plate spacing (mm)
+arm_angle       = 45.0;  // True-X arm angle (deg)
 motor_radius    = wheelbase / 2.0;
 
 module rounded_rect(len, wid, r, h) {
@@ -72,7 +74,7 @@ module bottom_chassis() {
             for (ang = [45, 135, 225, 315]) {
                 rotate([0, 0, ang]) arm_beam();
             }
-            // Front camera cheek plates (19x19 mm Walksnail spacing)
+            // Front camera cheek plates (14x14 mm Caddx Ant nano spacing; camera rides in TPU cradle)
             for (sy = [-1, 1]) {
                 translate([body_len/2 - 10.0, sy * (cam_width/2 + 1.25) - 1.25, 0])
                     cube([12.0, 2.5, standoff_h]);
@@ -88,9 +90,6 @@ module bottom_chassis() {
             translate([sx * (body_len/2 - 5.0), sy * (body_wid/2 - 5.0), -0.5])
                 cylinder(d = m2_insert_d, h = plate_thick_bot + 1.0);
         }
-        // Center weight-relief cutout for MTF-01 optical flow + ToF sensor (+14 mm X)
-        translate([14.0, 0, -0.5])
-            cylinder(d = 10.0, h = plate_thick_bot + 1.0);
         // Battery strap slots (X = -2.0 mm CG-balanced pack center)
         for (sy = [-1, 1]) {
             translate([-9.5, sy * 12.5 - 1.25, -0.5])
@@ -117,4 +116,6 @@ module top_plate() {
 bottom_chassis();
 top_plate();
 
-// This fails if the printed or SLS prototype exceeds 30.00 g (V3.0) or 34.50 g (V3.5), fails the cantilever/tap-test thresholds in stiffness-method.md, or interferes with 3.0"/3.5" propeller tip clearance.
+// This fails if the printed M35-E frame misses the 38.00 g CAD planning mass beyond print tolerance,
+// fails the stiffness checks tracked in issues/003-frame-stiffness.md, shows arm cracks/delamination,
+// or interferes with 3.5in propeller tip clearance.
