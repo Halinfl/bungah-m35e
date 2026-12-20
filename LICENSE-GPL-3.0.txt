@@ -672,3 +672,24 @@ may consider it more useful to permit linking proprietary applications with
 the library.  If this is what you want to do, use the GNU Lesser General
 Public License instead of this License.  But first, please read
 <https://www.gnu.org/licenses/why-not-lgpl.html>.
+
+-------------------------------------------------------------------------------
+SCOPE IN THIS REPOSITORY (M35-E v0.1-prototype)
+SPDX-License-Identifier: GPL-3.0
+-------------------------------------------------------------------------------
+This license applies to all firmware binaries, source modifications, and
+flight-stack configuration files under 04-software/ (including INAV,
+Bluejay ESC firmware, ExpressLRS RX firmware, and 04-software/inav-m35e-cli.txt).
+
+INHERITED OBLIGATIONS:
+- INAV (https://github.com/iNavFlight/inav), Bluejay
+  (https://github.com/bird-sanctuary/bluejay), and ExpressLRS
+  (https://github.com/ExpressLRS/ExpressLRS) are licensed under GPL-3.0.
+- Any distribution of preflashed binaries or modified firmware MUST include:
+  (1) Complete Corresponding Source for the exact shipped commit/config,
+  (2) A copy of the GNU General Public License v3.0 text, and
+  (3) Installation Information for User Products (GPLv3 Section 6).
+- This program is distributed in the hope that it will be useful, but
+  WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+  or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License
+  for more details.

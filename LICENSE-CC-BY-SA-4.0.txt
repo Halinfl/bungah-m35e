@@ -426,3 +426,19 @@ public licenses.
 
 Creative Commons may be contacted at creativecommons.org.
 
+-------------------------------------------------------------------------------
+SCOPE IN THIS REPOSITORY (M35-E v0.1-prototype)
+SPDX-License-Identifier: CC-BY-SA-4.0
+-------------------------------------------------------------------------------
+This license applies to all documentation, build guides, safety/legal
+guides, reports, templates, and markdown prose in this repository
+(README.md, BUILD-GUIDE.md, BUILD-REPORT.md, KNOWN-ISSUES.md, safety.md,
+legal.md, CHANGELOG.md, 07-manufacturing/*, issues/*).
+
+KEY TERMS:
+- Attribution (BY): You must give appropriate credit, provide a link to
+  the license, and indicate if changes were made.
+- ShareAlike (SA): If you remix, transform, or build upon the material,
+  you must distribute your contributions under the same CC-BY-SA-4.0 license.
+- NO WARRANTY: Documentation is provided 'AS-IS' with no warranties of
+  accuracy, completeness, or fitness for any purpose.

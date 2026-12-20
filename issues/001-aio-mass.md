@@ -1,4 +1,4 @@
-# Issue 001 — AIO Mass Unverified (`6.50 g` Three-Way Spread)
+# Issue 001 — AIO mass unverified — 6.50 g spread across 7.10 / 8.50 / 13.60
 
 - **Labels:** `measured-mass`
 - **Status:** OPEN (blocking Lot-1 production; tracked locally in `issues/` because no GitHub remote is configured)
